@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>台中捷運綠線｜3D 模擬器</title><link rel="stylesheet" href="./assets/style.css"></head>
+<body><main id="app"><section id="viewport" class="viewport"><canvas id="scene" aria-label="台中捷運 3D 場景"></canvas>
+<div class="overlay" id="ui">
+<header class="toolbar"><div class="brand"><div class="logo">M</div><div><strong>台中捷運</strong><small>GREEN LINE · 3D</small></div></div>
+<div class="toolbar-actions"><button id="trainMode" class="selected">列車模擬</button><button id="passengerMode">乘客體驗</button><button id="districtMode">九德 → 明道</button><label class="camera-label">視角 <select id="camera"><option value="follow">列車外觀</option><option value="cab">車頭</option><option value="inside">車廂</option><option value="track">軌道旁</option><option value="platform">月台</option><option value="station">車站全景</option><option value="free">自由攝影</option><option value="overview">全線俯瞰</option><option value="first">乘客第一人稱</option><option value="third">乘客第三人稱</option></select></label>
+<button id="fullscreen" title="全螢幕">⛶ <span>全螢幕</span></button><button id="hideUI" title="隱藏介面">◫</button><button id="help">說明</button></div></header>
+<aside id="operationBoard" class="operation-board glass"><small class="eyebrow">GREEN LINE · 即時營運資訊</small>
+<strong id="boardDestination">高鐵臺中站方向</strong><div><span id="boardNext"></span><b id="boardEta">--分--秒</b></div>
+<small id="boardEtaLabel"></small>
+<span id="boardState"></span><small id="boardTimes"></small></aside>
+<aside id="console" class="console glass"><div class="console-bar"><button id="quickPlay" class="primary">▶ 開始</button><button id="consoleToggle" aria-expanded="false" aria-controls="consoleBody">營運控制 ▴</button></div>
+<div id="consoleBody" hidden><div class="console-head"><div><small class="eyebrow">OPERATIONS</small><h2>列車運行控制</h2></div><span class="badge" id="status">準備出發</span></div>
+<div class="metrics"><div><small>目前站點</small><strong id="current">北屯總站</strong></div><div><small>下一站</small><strong id="next">舊社</strong></div><div><small>終點</small><strong id="end">高鐵臺中站</strong></div><div><small>速度</small><strong><span id="speed">0</span> <em>km/h</em></strong></div><div><small>車門 / 月台門</small><strong id="doors">關閉 / 關閉</strong></div><div><small>距離</small><strong id="distance">0.00 km</strong></div></div>
+<div class="controls"><button id="play" class="primary">▶ 開始自動駕駛</button><button id="reset">↺ 重置</button><label>倍率 <select id="rate"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select></label><label>畫質 <select id="quality"><option value="auto">自動</option><option value="high">高</option><option value="medium">中</option><option value="low">低</option></select></label><label>時間 <select id="time"><option value="day">白天</option><option value="sunset">黃昏</option><option value="night">夜間</option></select></label><button id="sound">♬ 聲音關閉</button></div>
+<details id="operations" open><summary>發車與時刻設定</summary><div class="controls">
+<label>模式 <select id="dispatchMode"><option value="auto">自動發車</option><option value="manual">手動發車</option></select></label>
+<button id="dispatch" class="primary">發車</button><button id="reverse">切換方向</button>
+<label>停站秒數 <input id="dwellSeconds" type="number" min="3" max="120" value="20"></label>
+<label>折返端切換秒數 <input id="turnaroundSeconds" type="number" min="3" max="180" value="12"></label>
+<label>站間秒數 <input id="segmentSeconds" type="number" min="0" max="1800" value="0" title="0 使用最快安全運行時間"></label>
+<label>首班發車 <input id="scheduleAt" type="time" step="1" title="留空依停站秒數發車"></label>
+<label><input id="shuttle" type="checkbox" checked> 終點折返</label></div>
+<small>站間秒數 0 使用自動計算。設定值短於安全行車時間時採用安全時間。</small></details>
+<div id="eta" class="eta"></div>
+<details><summary>路線與起終點</summary><div class="controls"><label>起點 <select id="start"></select></label><label>終點 <select id="finish"></select></label><button id="apply">套用區間</button></div><div id="map"></div></details></div></aside>
+<aside id="passHUD" class="pass-hud glass" hidden><small class="eyebrow">乘客體驗</small><strong id="passStatus"></strong><small id="fleetStatus"></small><span id="passMessage"></span><span id="passArrivals"></span><button id="interact" class="primary">E 互動</button><button id="cardButton">悠遊卡</button><button id="passView">切換視角</button><button id="passPause">暫停</button></aside>
+<aside id="districtHUD" class="district-hud glass" hidden>
+<small class="eyebrow">JIUDE · MINGDAO WALK</small><strong id="districtStatus">九德站 1 號出口</strong>
+<span id="districtMessage"></span>
+ <div class="controls"><button id="districtInteract" class="primary">E 回車站</button><button id="districtGuide">路線指引</button><button id="districtView">切換視角</button><button id="districtMapToggle">地圖</button><button id="districtAerial">校園鳥瞰</button></div>
+<canvas id="districtMap" width="240" height="320" hidden aria-label="九德至明道中學步行地圖"></canvas>
+<div class="controls"><button id="districtReset">重回九德站出口</button><button id="districtSchool">直接到明道中學</button></div>
+<small>WASD 移動 · 滑鼠環顧 · Shift 快走</small>
+</aside>
+<a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
+<div id="touch" class="touch" hidden><div id="stick" class="stick" aria-label="觸控移動搖桿"><span id="stickKnob"></span></div><button data-move="shift" aria-label="快走">快走</button></div>
+<div class="hint glass" id="hint">拖曳旋轉視角 · 滾輪縮放</div></div>
+<button id="restoreUI" hidden>◫ 顯示介面</button><div id="loading">正在建立綠線場景…</div></section>
+<dialog id="menu"><div class="dialog-head"><h2>操作與乘客設定</h2><button id="closeMenu">關閉</button></div><p>列車模式可選擇起終點並自動運行。乘客模式從所選車站外開始，沿樓梯進站並感應悠遊卡。</p><div class="controls"><label>選擇車站 <select id="spawn"></select></label><button id="spawnGo" class="primary">從站外步行</button><button id="stationGo">觀看車站全景</button><button id="schoolGo">直接到明道中學</button></div><div class="controls"><label>視角 <select id="menuCamera"></select></label><label>畫質 <select id="menuQuality"></select></label><label>時間 <select id="menuTime"></select></label><label>乘客模式班距（分鐘） <input id="headwayMinutes" type="number" min="3" max="20" step="1" value="6"></label></div><p>班距設定於下次進入乘客模式時套用。</p><p>W A S D 移動，Shift 快走，拖曳或移動滑鼠觀看，E 互動，Esc 開啟選單。車門開啟時靠近車門互動上下車。手機使用方向鍵與互動按鈕。</p><p>悠遊卡為模擬卡片，無實際付款。站體與城市為示意重建。</p></dialog>
+<dialog id="passStart"><div class="dialog-head"><h2>開始乘客體驗</h2><button id="closePassStart">關閉</button></div><p>選擇起始車站，從站外步行進站。全線列車會自動運行。</p><label>起始車站 <select id="passSpawn"></select></label><button id="startPass" class="primary">從站外開始</button></dialog>
+<dialog id="ticketDialog"><div class="dialog-head"><h2>模擬悠遊卡</h2><button id="closeTicket">關閉</button></div><p>進出站時靠近閘門感應悠遊卡。目的地可用於顯示搭乘方向。</p><label>預計目的地 <select id="ticketDest"></select></label><p id="fare"></p><div class="controls"><button data-topup="100">加值 100</button><button data-topup="200">加值 200</button><button data-topup="500">加值 500</button></div><button id="buyTicket" class="primary">確認並關閉</button><p>僅供模擬，不會連接真實悠遊卡或扣款。</p></dialog>
+</main><script src="./assets/app.js"></script></body></html>
+
+
