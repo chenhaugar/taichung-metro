@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>台中捷運綠線｜3D 模擬器</title><link rel="stylesheet" href="./assets/style.css"></head>
+<html lang="zh-Hant" data-experience="metro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>台中捷運綠線｜3D 模擬器</title><link rel="stylesheet" href="./assets/style.css"><style>#districtMode,#schoolGo,#districtHUD{display:none!important}</style></head>
 <body><main id="app"><section id="viewport" class="viewport"><canvas id="scene" aria-label="台中捷運 3D 場景"></canvas>
 <div class="overlay" id="ui">
 <header class="toolbar"><div class="brand"><div class="logo">M</div><div><strong>台中捷運</strong><small>GREEN LINE · 3D</small></div></div>
@@ -41,5 +41,6 @@
 <dialog id="passStart"><div class="dialog-head"><h2>開始乘客體驗</h2><button id="closePassStart">關閉</button></div><p>選擇起始車站，從站外步行進站。全線列車會自動運行。</p><label>起始車站 <select id="passSpawn"></select></label><button id="startPass" class="primary">從站外開始</button></dialog>
 <dialog id="ticketDialog"><div class="dialog-head"><h2>模擬悠遊卡</h2><button id="closeTicket">關閉</button></div><p>進出站時靠近閘門感應悠遊卡。目的地可用於顯示搭乘方向。</p><label>預計目的地 <select id="ticketDest"></select></label><p id="fare"></p><div class="controls"><button data-topup="100">加值 100</button><button data-topup="200">加值 200</button><button data-topup="500">加值 500</button></div><button id="buyTicket" class="primary">確認並關閉</button><p>僅供模擬，不會連接真實悠遊卡或扣款。</p></dialog>
 </main><script src="./assets/app.js"></script></body></html>
+
 
 
