@@ -3,7 +3,7 @@
 <body><main id="app"><section id="viewport" class="viewport"><canvas id="scene" aria-label="台中捷運 3D 場景"></canvas>
 <div class="overlay" id="ui">
 <header class="toolbar"><div class="brand"><div class="logo">M</div><div><strong>台中捷運</strong><small>GREEN LINE · 3D</small></div></div>
-<div class="toolbar-actions"><button id="trainMode" class="selected">列車模擬</button><button id="passengerMode">乘客體驗</button><button id="districtMode">九德 → 明道</button><label class="camera-label">視角 <select id="camera"><option value="follow">列車外觀</option><option value="cab">車頭</option><option value="inside">車廂</option><option value="track">軌道旁</option><option value="platform">月台</option><option value="station">車站全景</option><option value="free">自由攝影</option><option value="overview">全線俯瞰</option><option value="first">乘客第一人稱</option><option value="third">乘客第三人稱</option></select></label>
+<div class="toolbar-actions"><button id="trainMode" class="selected">列車模擬</button><button id="passengerMode">乘客體驗</button><button id="districtMode">九德 → 明道</button><label class="camera-label">視角 <select id="camera"><option value="follow">列車外觀</option><option value="cab">車內前端展望</option><option value="rearCab">車內後端展望</option><option value="inside">車廂</option><option value="track">軌道旁</option><option value="platform">月台</option><option value="station">車站全景</option><option value="free">自由攝影</option><option value="overview">全線俯瞰</option><option value="first">乘客第一人稱</option><option value="third">乘客第三人稱</option></select></label>
 <button id="fullscreen" title="全螢幕">⛶ <span>全螢幕</span></button><button id="hideUI" title="隱藏介面">◫</button><button id="help">說明</button></div></header>
 <aside id="operationBoard" class="operation-board glass"><small class="eyebrow">GREEN LINE · 即時營運資訊</small>
 <strong id="boardDestination">高鐵臺中站方向</strong><div><span id="boardNext"></span><b id="boardEta">--分--秒</b></div>
@@ -41,6 +41,5 @@
 <dialog id="passStart"><div class="dialog-head"><h2>開始乘客體驗</h2><button id="closePassStart">關閉</button></div><p>選擇起始車站，從站外步行進站。全線列車會自動運行。</p><label>起始車站 <select id="passSpawn"></select></label><button id="startPass" class="primary">從站外開始</button></dialog>
 <dialog id="ticketDialog"><div class="dialog-head"><h2>模擬悠遊卡</h2><button id="closeTicket">關閉</button></div><p>進出站時靠近閘門感應悠遊卡。目的地可用於顯示搭乘方向。</p><label>預計目的地 <select id="ticketDest"></select></label><p id="fare"></p><div class="controls"><button data-topup="100">加值 100</button><button data-topup="200">加值 200</button><button data-topup="500">加值 500</button></div><button id="buyTicket" class="primary">確認並關閉</button><p>僅供模擬，不會連接真實悠遊卡或扣款。</p></dialog>
 </main><script src="./assets/app.js"></script></body></html>
-
 
 
